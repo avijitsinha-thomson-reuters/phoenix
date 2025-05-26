@@ -41,7 +41,7 @@ export function SpanAside(props: SpanAsideProps) {
   const data = useFragment<SpanAside_span$key>(
     graphql`
       fragment SpanAside_span on Span
-      @argumentDefinitions(filterUserIds: { type: "[GlobalID]" }) {
+      @argumentDefinitions(filterUserIds: { type: "[ID]" }) {
         id
         project {
           id
@@ -79,8 +79,6 @@ export function SpanAside(props: SpanAsideProps) {
         startTime
         endTime
         tokenCountTotal
-        tokenCountPrompt
-        tokenCountCompletion
         ...TraceHeaderRootSpanAnnotationsFragment
         ...SpanAsideAnnotationList_span
           @arguments(filterUserIds: $filterUserIds)
@@ -157,7 +155,7 @@ function SpanAsideAnnotationList(props: {
   const data = useFragment<SpanAsideAnnotationList_span$key>(
     graphql`
       fragment SpanAsideAnnotationList_span on Span
-      @argumentDefinitions(filterUserIds: { type: "[GlobalID]" }) {
+      @argumentDefinitions(filterUserIds: { type: "[ID]" }) {
         project {
           id
           annotationConfigs {

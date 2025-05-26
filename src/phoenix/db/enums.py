@@ -6,11 +6,11 @@ from typing import Literal, TypeAlias
 from sqlalchemy.orm import InstrumentedAttribute
 
 from phoenix.db import models
-from phoenix.db.models import AuthMethod
 
-__all__ = ["AuthMethod", "UserRole", "COLUMN_ENUMS"]
+__all__ = ["UserRole", "COLUMN_ENUMS"]
 
 UserRoleName: TypeAlias = Literal["SYSTEM", "ADMIN", "MEMBER"]
+
 
 class UserRole(Enum):
     SYSTEM = "SYSTEM"
