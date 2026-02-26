@@ -1,0 +1,210 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  --bg: #f6f8fb;
+  --card-bg: #ffffff;
+  --border: #d8deeb;
+  --text: #15213a;
+  --subtle: #5c6782;
+  --accent: #2457ff;
+  --accent-contrast: #ffffff;
+  --warning: #8f4b00;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.header h1 {
+  margin: 0 0 0.25rem;
+}
+
+.header p {
+  margin: 0;
+  color: var(--subtle);
+  max-width: 680px;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 1px 2px rgba(20, 26, 43, 0.06);
+}
+
+.assumptions-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.assumptions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.assumptions-header h2 {
+  margin: 0;
+}
+
+.scenario-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.scenario-group button {
+  background: #fff;
+  border: 0;
+  padding: 0.45rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.scenario-group button + button {
+  border-left: 1px solid var(--border);
+}
+
+.scenario-group button.active {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.assumptions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.8rem;
+}
+
+.assumptions-grid label {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--subtle);
+}
+
+.assumptions-grid input {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.actions button {
+  border: 1px solid var(--border);
+  background: #fff;
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.55rem 0.8rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.actions .primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.8rem;
+}
+
+.summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.75rem;
+}
+
+.summary-card .label {
+  color: var(--subtle);
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.summary-card .value {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.table-header h2 {
+  margin: 0;
+}
+
+.warning {
+  margin: 0;
+  color: var(--warning);
+  font-size: 0.9rem;
+}
+
+.table-container {
+  margin-top: 0.9rem;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 760px;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  padding: 0.55rem 0.35rem;
+  font-variant-numeric: tabular-nums;
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 1rem 0.75rem 2rem;
+  }
+
+  .actions button {
+    width: 100%;
+  }
+}

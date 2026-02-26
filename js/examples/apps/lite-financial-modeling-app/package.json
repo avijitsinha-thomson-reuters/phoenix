@@ -1,0 +1,13 @@
+{
+  "name": "@phoenix-example/lite-financial-modeling-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A lightweight web app for financial modeling",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node -e \"console.log('No build step required for lite-financial-modeling-app')\"",
+    "check": "node --check server.js && node --check public/app.js"
+  }
+}
